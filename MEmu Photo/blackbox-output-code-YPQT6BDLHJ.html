@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Germany Gateway - الدراسة في ألمانيا</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            overflow-x: hidden;
+        }
+        
+        .glass { 
+            background: rgba(255, 255, 255, 0.25); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+        }
+        
+        .gradient-btn { 
+            background: linear-gradient(135deg, #0052cc 0%, #003399 50%, #001f5b 100%); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .gradient-btn:hover::before { left: 100%; }
+        .gradient-btn:hover { 
+            transform: translateY(-4px) scale(1.02); 
+            box-shadow: 0 20px 40px rgba(0, 82, 204, 0.4);
+        }
+        
+        .card-3d { 
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .card-3d.animate { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+        
+        .card-3d:hover { 
+            transform: translateY(-15px) scale(1.02); 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-glow {
+            box-shadow: 0 0 60px rgba(0, 82, 204, 0.3);
+            animation: heroPulse 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes heroPulse {
+            0% { box-shadow: 0 0 60px rgba(0, 82, 204, 0.3); }
+            100% { box-shadow: 0 0 80px rgba(0, 82, 204, 0.5); }
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-indicator:hover { transform: translateX(-50%) scale(1.1); }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen">
+
+    <!-- Floating Germany Flag -->
+    <div class="fixed top-20 right-8 z-40 w-12 h-8 bg-gradient-to-r from-red-500 via-yellow-400 to-black rounded-lg shadow-lg floating opacity-80"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 glass shadow-lg px-6 py-4 flex justify-between items-center backdrop-blur-xl">
+        <div class="text-3xl font-black bg-gradient-to-r from-blue-700 to-slate-900 bg-clip-text text-transparent">
+            Germany<span class="text-slate-900 font-normal">Gateway</span>
+        </div>
+        <nav class="hidden lg:flex gap-10 font-semibold text-lg">
+            <a href="#services" class="hover:text-blue-600 transition-all duration-300 relative group">
+                علاش ألمانيا؟
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a href="#services" class="hover:text-blue-600 transition-all duration-300 relative group">
+                الخدمات
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a href="#form" class="text-blue-600 border-b-2 border-blue-600 font-bold relative group">
+                التسجيل
+                <span class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600"></span>
+            </a>
+        </nav>
+        <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" class="bg-slate-900 hover:bg-slate-800 text-white px-8 py-3 rounded-2xl text-sm font-bold shadow-lg hover:shadow-xl transition-all duration-300">
+            <i class="fab fa-whatsapp mr-2"></i>اتصل بنا
+        </a>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu" class="lg:hidden p-2">
+            <i class="fas fa-bars text-2xl text-slate-700"></i>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-28 pb-24 px-6 text-center relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight bg-gradient-to-l from-slate-900 via-slate-800 to-blue-700 bg-clip-text text-transparent hero-glow">
+                مستقبلك الدراسي <br><span class="block text-blue-600 text-6xl md:text-7xl lg:text-8xl">فأقوى اقتصاد فـ أوروبا</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto mb-12 leading-relaxed opacity-90">
+                كنرافقوك خطوة بخطوة باش تحقق حلم الدراسة في ألمانيا، من تعلم اللغة حتى نهار كتوصل للمطار ✈️
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#form" class="gradient-btn text-white px-12 py-6 rounded-3xl text-xl font-bold shadow-2xl w-full sm:w-auto text-center">
+                    <i class="fas fa-rocket mr-3"></i>ابدأ رحلتك الآن
+                </a>
+                <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" class="border-2 border-blue-600 text-blue-600 px-12 py-6 rounded-3xl text-xl font-bold hover:bg-blue-600 hover:text-white transition-all duration-300">
+                    <i class="fab fa-whatsapp mr-3"></i>واتساب مجاني
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="px-6 py-24 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-right">
+        <div class="card-3d glass p-10 rounded-3xl shadow-2xl border-t-4 border-blue-500">
+            <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl mb-8 flex items-center justify-center text-4xl shadow-lg mx-auto">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-6 text-slate-800">التوجيه الجامعي</h3>
+            <p class="text-slate-600 text-base leading-relaxed">كنلقاو ليك التخصص اللي كيناسب طموحاتك في أحسن الجامعات الألمانية الحكومية مجانية 100% 📚</p>
+        </div>
+        
+        <div class="card-3d glass p-10 rounded-3xl shadow-2xl border-t-4 border-yellow-400 relative">
+            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-24 h-24 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-3xl flex items-center justify-center text-3xl shadow-xl">
+                <i class="fas fa-language"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-6 text-slate-800 pt-12">تعلم اللغة الألمانية</h3>
+            <p class="text-slate-600 text-base leading-relaxed">مواكبة خاصة باش تحصل على شهادة B1/B2 المطلوبة لولوج الجامعات مع دعم مستمر 🇩🇪</p>
+        </div>
+        
+        <div class="card-3d glass p-10 rounded-3xl shadow-2xl border-t-4 border-emerald-500">
+            <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-3xl mb-8 flex items-center justify-center text-4xl shadow-lg mx-auto">
+                <i class="fas fa-passport"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-6 text-slate-800">ملف الفيزا كامل</h3>
+            <p class="text-slate-600 text-base leading-relaxed">Sperrkonto + ترجمة الوثائق + حجز موعد + متابعة حتى الفيزا ديالك تطلع ✅</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="form" class="px-6 py-28 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 mt-20 rounded-t-[4rem] relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(120,119,198,0.3),transparent)]"></div>
+        <div class="relative z-10 max-w-2xl mx-auto">
+            <div class="bg-white/90 backdrop-blur-xl p-12 rounded-4xl shadow-2xl border border-white/50">
+                <div class="text-center mb-12">
+                    <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-emerald-500 rounded-3xl flex items-center justify-center text-3xl mx-auto mb-6 shadow-xl">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h2 class="text-3xl lg:text-4xl font-black mb-4 bg-gradient-to-r from-slate-800 to-blue-700 bg-clip-text text-transparent">
+                        سجل معلوماتك الآن
+                    </h2>
+                    <p class="text-xl text-slate-600">غادي نتاصلو بيك خلال 5 دقائق عبر واتساب 📲</p>
+                </div>
+                
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block mb-3 text-lg font-semibold text-slate-700">الإسم الكامل</label>
+                            <input type="text" name="name" required placeholder="مثال: يونس بناني" 
+                                class="w-full p-5 bg-gradient-to-r from-slate-50 to-slate-100 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-300 text-lg">
+                        </div>
+                        <div>
+                            <label class="block mb-3 text-lg font-semibold text-slate-700">رقم الهاتف (واتساب)</label>
+                            <input type="tel" name="phone" required placeholder="06XXXXXXXX" 
+                                class="w-full p-5 bg-gradient-to-r from-slate-50 to-slate-100 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-green-500/20 focus:border-green-500 outline-none transition-all duration-300 text-lg">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block mb-3 text-lg font-semibold text-slate-700">المستوى الدراسي الحالي</label>
+                        <select name="level" required class="w-full p-5 bg-gradient-to-r from-slate-50 to-slate-100 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-purple-500/20 focus:border-purple-500 outline-none transition-all duration-300 text-lg">
+                            <option value="">اختر مستواك...</option>
+                            <option value="bac">باكالوريا</option>
+                            <option value="license">إجازة</option>
+                            <option value="master">ماستر</option>
+                            <option value="doctorat">دكتوراه</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-3 text-lg font-semibold text-slate-700">التخصص المفضل (اختياري)</label>
+                        <input type="text" name="specialty" placeholder="هندسة، طب، IT، إدارة أعمال..." 
+                            class="w-full p-5 bg-gradient-to-r from-slate-50 to-slate-100 border-2 border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all duration-300 text-lg">
+                    </div>
+                    <button type="submit" class="w-full py-6 rounded-3xl text-xl font-black gradient-btn flex items-center justify-center gap-3 shadow-2xl hover:shadow-3xl">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        إرسال عبر واتساب فوراً
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">
+        <i class="fas fa-chevron-down text-slate-700"></i>
+    </div>
+
+    <script>
+        // Animate cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('animate');
+                    }, index * 200);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-3d').forEach(el => observer.observe(el));
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // WhatsApp message
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            const level = formData.get('level');
+            const specialty = formData.get('specialty') || 'غير محدد';
+            
+            const message = `مرحبا Germany Gateway! 👋
+            
+الاسم: ${name}
+الهاتف: ${phone}
+المستوى: ${level}
+التخصص: ${specialty}
+
+نريد استشارة للدراسة في ألمانيا 🚀`;
+            
+            const whatsappUrl = `https://wa.me/YOUR_PHONE_NUMBER?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            // Add mobile menu logic here if needed
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('section:first-of-type');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        console.log('%c🇩🇪 Germany Gateway %cReady! 🚀', 
+            'background: linear-gradient(45deg, #0052cc, #003399); color: white; padding: 10px 20px; font-size: 18px; font-weight: bold; border-radius: 10px;',
+            'background: #f8fafc; color: #1e293b; padding: 10px 20px; font-size: 18px; font-weight: bold; border-radius: 10px; margin-left: 10px;');
+    </script>
+</body>
+</html>
